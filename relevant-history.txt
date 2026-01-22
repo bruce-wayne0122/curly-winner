@@ -1,0 +1,69 @@
+sudo pacman --sync --sysupgrade --refresh
+
+
+systemctl status NetworkManager
+systemctl start NetworkManager
+systemctl status NetworkManager
+systemctl enable NetworkManager
+
+
+sudo pacman --sync xorg-server xorg-xinit xorg-xrandr libx11 libxft terminus-font
+sudo pacman --sync gtk4 alsa-lib libxcomposite
+cp --verbose /etc/X11/xinit/xinitrc .xinitrc
+nvim .xinitrc
+
+
+git clone git://git.suckless.org/dwm
+git clone git://git.suckless.org/st
+git clone git://git.suckless.org/dmenu
+
+
+cd st
+sudo make clean install
+
+
+cd ../dmenu/
+sudo make clean install
+
+
+cd ../dwm
+sudo make clean install
+
+
+nvim .xinitrc
+startx
+
+
+cd dev/arch/dwm
+sudo make clean install
+cd ../dmenu
+cp --verbose config.def.h config.h
+
+cp --verbose --force config.def.h config.h
+sudo make clean install
+
+
+curl --remote-name https://github.com/githubnext/monaspace/releases/download/v1.301/monaspace-frozen-v1.301.zip
+sudo pacman --sync unzip
+ls --all
+unzip monaspace-frozen-v1.301.zip 
+mkdir --parents ~/.local/share/fonts
+cp --verbose Monaspace\ Argon/*.ttf ~/.local/share/fonts/
+fc-cache --help
+fc-cache --force
+fc-list | grep Monaspace
+setfont "Monaspace Argon Frozen SemiWide Bold"
+fc-list | grep Monaspace | less
+
+setfont ~/.local/share/fonts/MonaspaceArgonFrozen-SemiWideBold.ttf
+setfont ter-132n
+setfont ter-p24n
+fc-list | less
+setfont ter-u16b
+
+fc-list | less
+setfont ter-u22n
+setfont ter-u20n
+setfont ter-u20b
+setfont ter-u24b
+setfont ter-u22n

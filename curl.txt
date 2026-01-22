@@ -1,0 +1,14 @@
+curl \
+    --location \
+    --show-error \
+    --remote-name \
+    --request GET \
+    --dump-header - \
+    --url https://github.com/brave/brave-browser/releases/download/v1.85.120/brave-browser-1.85.120-linux-amd64.zip
+
+
+
+#    --show-headers \
+#    --location
+#    --insecure
+#    --config
